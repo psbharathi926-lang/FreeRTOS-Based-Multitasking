@@ -1,0 +1,47 @@
+#define RED_LED D8
+#define GREEN_LED D9
+
+unsigned long previousRed = 0;
+unsigned long previousGreen = 0;
+unsigned long previousSerial = 0;
+
+bool redState = LOW;
+bool greenState = LOW;
+
+void setup()
+{
+  pinMode(RED_LED, OUTPUT);
+  pinMode(GREEN_LED, OUTPUT);
+
+  Serial.begin(115200);
+
+  Serial.println("System Started");
+}
+
+void loop()
+{
+  unsigned long currentTime = millis();
+
+  // Task 1: Red LED - 500 ms
+  if (currentTime - previousRed >= 500)
+  {
+    previousRed = currentTime;
+    redState = !redState;
+    digitalWrite(RED_LED, redState);
+  }
+
+  // Task 2: Green LED - 1000 ms
+  if (currentTime - previousGreen >= 1000)
+  {
+    previousGreen = currentTime;
+    greenState = !greenState;
+    digitalWrite(GREEN_LED, greenState);
+  }
+
+  // Task 3: Serial Monitor - 2000 ms
+  if (currentTime - previousSerial >= 2000)
+  {
+    previousSerial = currentTime;
+    Serial.println("Task 3: System is running");
+  }
+}
