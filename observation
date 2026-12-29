@@ -1,0 +1,11 @@
+Observation:
+
+1. When the task delay of LED 1 is decreased, the red LED blinks faster.
+2. When the task delay of LED 2 is increased, the green LED blinks slower.
+3. The Serial Monitor displays the status message every 2 seconds.
+4. When task priority is increased, the higher-priority ready task gets preference from the FreeRTOS scheduler.
+5. Changing one task's delay does not stop the other tasks from executing.
+
+Result:
+
+The project demonstrates multitasking using FreeRTOS, where two LEDs blink at different intervals and the Serial Monitor displays status messages independently.
